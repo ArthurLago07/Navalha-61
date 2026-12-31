@@ -2,7 +2,7 @@
 
 Site conceito de uma barbearia na Asa Norte, em Brasília. O cliente monta a comanda e a mensagem do agendamento sai pronta no WhatsApp.
 
-**[Ver o site](https://arthurlago07.github.io/navalha-61/)**
+**[Ver o site](https://arthurlago07.github.io/Navalha-61/)**
 
 ![Prévia da Navalha 61](img/compartilhar.jpg)
 
