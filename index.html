@@ -13,9 +13,28 @@
 </head>
 <body>
     
-    <header class="topo">
-        <a class="logo" href="#">NAVALHA 61</a>
-        <p class="topo-legenda">BARBEARIA · BRASÍLIA</p>
+       <header class="topo">
+        <div class="marca">
+            <a class="logo" href="#">NAVALHA 61</a>
+            <p class="topo-legenda">BARBEARIA · BRASÍLIA</p>
+        </div>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="#servicos">Serviços</a>
+            <a href="#barbeiros">Barbeiros</a>
+            <a href="#local">Onde fica</a>
+        </nav>
+
+        <a class="botao-agendar" href="#agendar">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+            </svg>
+            Agendar
+            <svg class="icone seta" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12h16M14 6l6 6-6 6"/>
+            </svg>
+        </a>
     </header>
     
     <main>
@@ -23,6 +42,23 @@
             <div class="abertura-texto">
                 <h1>Cabelo na régua, sem fila.</h1>
                 <p>Escolha o serviço, o barbeiro e a hora. É só chegar e sentar.</p>
+
+                <ul class="infos">
+                    <li>
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 3"/>
+                        </svg>
+                        <span>seg a sáb, 9h às 20h <small>(domingo a gente descansa)</small></span>
+                    </li>
+                    <li>
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="10" r="3"/>
+                            <path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/>
+                        </svg>
+                        <span>CLN 214, Asa Norte — tem vaga na quadra</span>
+                    </li>
+                </ul>
             </div>
     
             <section class="comanda" id="agendar" aria-labelledby="comanda-titulo">
@@ -203,7 +239,42 @@
 
             <a class="botao botao-link" href="#agendar">Agendar horário</a>
         </section>
+
+        <section class="secao" id="local" aria-labelledby="local-titulo">
+            <h2 id="local-titulo">Onde a gente fica</h2>
+
+            <div class="local">
+                <div class="placa">
+                    <p class="placa-cidade">BRASÍLIA</p>
+                    <p class="placa-endereco">CLN 214 · ASA NORTE</p>
+                </div>
+
+                <div class="local-info">
+                    <address>CLN 214, Asa Norte<br>Brasília, DF</address>
+
+                    <dl class="horarios">
+                        <div>
+                            <dt>Segunda a sábado</dt>
+                            <dd>9h às 20h</dd>
+                        </div>
+                        <div>
+                            <dt>Domingo</dt>
+                            <dd>Fechado</dd>
+                        </div>
+                    </dl>
+
+                    <a class="botao botao-voltar botao-link" href="https://www.google.com/maps/search/?api=1&amp;query=CLN%20214%20Asa%20Norte%20Bras%C3%ADlia" target="_blank" rel="noopener">Ver no mapa</a>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <footer class="rodape">
+        <p class="rodape-nome">NAVALHA 61</p>
+        <p>Projeto conceito. A barbearia e os barbeiros são fictícios.</p>
+    </footer>
+
     </body>
     
     </html>

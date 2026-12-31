@@ -156,3 +156,17 @@ form.addEventListener("input", () => {
   erro.textContent = "";
   carimbo.hidden = true;
 });
+
+const observador = new IntersectionObserver((secoes) => {
+  secoes.forEach((secao) => {
+    const link = document.querySelector(`.menu a[href="#${secao.target.id}"]`);
+
+    if (secao.isIntersecting) {
+      link.setAttribute("aria-current", "true");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}, { rootMargin: "-45% 0px -55% 0px" });
+
+document.querySelectorAll(".secao").forEach((secao) => observador.observe(secao));
