@@ -885,3 +885,24 @@ h3 {
     padding-block: 4rem;
   }
 }
+
+/* Acessibilidade */
+.pular {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background: var(--papel);
+  color: var(--petroleo);
+  font-weight: 600;
+}
+
+.pular:not(:focus) {
+  transform: translateY(-200%);
+}
+
+.botao-agendar:focus-visible {
+  outline-color: var(--papel);
+  outline-offset: 3px;
+}

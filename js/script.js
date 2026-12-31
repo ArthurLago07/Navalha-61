@@ -51,6 +51,12 @@ function criarHoras(tempo) {
       </label>
     `);
   }
+  
+  if (!listaHoras.querySelector("input:enabled")) {
+    listaHoras.innerHTML = "";
+    horasVazio.textContent = "Esse dia já lotou. Escolha outro.";
+    horasVazio.hidden = false;
+  }
 }
 
 function atualizarResumo() {
@@ -138,7 +144,10 @@ form.addEventListener("submit", (evento) => {
 
   if (!passoCompleto()) {
     erro.textContent = passos[passoAtual].dataset.erro;
-    return;
+     if (passoAtual === passos.length - 1) {
+      form.elements.nome.focus();
+    }
+     return;
   }
 
   if (passoAtual < passos.length - 1) {
