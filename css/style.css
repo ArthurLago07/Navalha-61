@@ -321,3 +321,85 @@ h3 {
 .comanda-conteudo:has(.erro:not(:empty)) .opcao {
     border-color: var(--carimbo);
 }
+
+/* Passo do dia */
+.dias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.bloco {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 4rem;
+  border: 1px solid var(--petroleo);
+  text-align: center;
+}
+
+.bloco input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bloco-titulo {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.bloco:hover {
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.bloco:has(input:checked) {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--papel);
+}
+
+.bloco:has(input:focus-visible) {
+  outline: 3px solid var(--amarelo);
+  box-shadow: 0 0 0 6px var(--petroleo);
+}
+
+/* Horários */
+.horas-titulo {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.vazio {
+  padding: 1rem;
+  border: 1px dashed var(--petroleo);
+  text-align: center;
+}
+
+.horas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.horas .bloco {
+  min-height: 3rem;
+  font-weight: 600;
+}
+
+.bloco:has(input:disabled) {
+  border: 1px dashed var(--petroleo);
+  color: var(--petroleo);
+  font-weight: 400;
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.bloco input:disabled {
+  cursor: not-allowed;
+}

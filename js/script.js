@@ -1,23 +1,87 @@
 const form = document.querySelector("#form-comanda");
+const listaDias = document.querySelector("#dias");
+const listaHoras = document.querySelector("#horas");
+const horasVazio = document.querySelector("#horas-vazio");
 const resumoServico = document.querySelector("#resumo-servico");
 const resumoBarbeiro = document.querySelector("#resumo-barbeiro");
+const resumoHorario = document.querySelector("#resumo-horario");
 const resumoTotal = document.querySelector("#resumo-total");
 
-function atualizarResumo() {
-    const servico = form.querySelector('input[ name="servico"]:checked');
-    const barbeiro = form.querySelector('input[ name="barbeiro"]:checked');
+function criarDias() {
+  const data = new Date();
 
-    if (servico) {
-        resumoServico.textContent = servico.value;
-        resumoTotal.textContent = `R$ ${servico.dataset.preco}`;
+  if (data.getHours() >= 19) {
+    data.setDate(data.getDate() + 1);
+  }
+
+  while (listaDias.children.length < 6) {
+    if (data.getDay() !== 0) {
+      const semana = data.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+      const diaMes = data.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+
+      listaDias.insertAdjacentHTML("beforeend", `
+        <label class="bloco">
+          <input type="radio" name="dia" value="${semana}, ${diaMes}" data-tempo="${data.getTime()}">
+          <span class="bloco-titulo">${semana}</span>
+          <span>${diaMes}</span>
+        </label>
+      `);
     }
 
-    if (barbeiro) {
-        resumoBarbeiro.textContent = barbeiro.value;
-    }
+    data.setDate(data.getDate() + 1);
+  }
 }
 
-form.addEventListener("change", atualizarResumo);
+function criarHoras(tempo) {
+  const agora = new Date();
+  const data = new Date(Number(tempo));
+  const ehHoje = data.toDateString() === agora.toDateString();
+
+  listaHoras.innerHTML = "";
+  horasVazio.hidden = true;
+
+  for (let hora = 9; hora <= 19; hora++) {
+    const passou = ehHoje && hora <= agora.getHours();
+    const ocupado = (data.getDate() + hora) % 4 === 0;
+
+    listaHoras.insertAdjacentHTML("beforeend", `
+      <label class="bloco">
+        <input type="radio" name="hora" value="${hora}h" ${passou || ocupado ? "disabled" : ""}>
+        <span>${hora}h</span>
+      </label>
+    `);
+  }
+}
+
+function atualizarResumo() {
+  const servico = form.querySelector('input[name="servico"]:checked');
+  const barbeiro = form.querySelector('input[name="barbeiro"]:checked');
+  const dia = form.querySelector('input[name="dia"]:checked');
+  const hora = form.querySelector('input[name="hora"]:checked');
+
+  if (servico) {
+    resumoServico.textContent = servico.value;
+    resumoTotal.textContent = `R$ ${servico.dataset.preco}`;
+  }
+
+  if (barbeiro) {
+    resumoBarbeiro.textContent = barbeiro.value;
+  }
+
+  if (dia) {
+    resumoHorario.textContent = hora ? `${dia.value}, às ${hora.value}` : dia.value;
+  }
+}
+
+form.addEventListener("change", (evento) => {
+  if (evento.target.name === "dia") {
+    criarHoras(evento.target.dataset.tempo);
+  }
+
+  atualizarResumo();
+});
+
+criarDias();
 atualizarResumo();
 
 

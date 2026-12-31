@@ -96,6 +96,14 @@
                         </label>
                     </fieldset>
 
+                    <fieldset class="passo" data-erro="Escolha o dia para continuar." hidden>
+                        <legend tabindex="-1">Que dia fica bom?</legend>
+                        <div class="dias" id="dias"></div>
+                        <h3 class="horas-titulo" id="horas-titulo">E o horário?</h3>
+                        <p class="vazio" id="horas-vazio">Escolha um dia para ver os horários.</p>
+                        <div class="horas" id="horas" role="radiogroup" aria-labelledby="horas-titulo"></div>
+                    </fieldset>
+
                     <p class="erro" id="erro-comanda" role="alert"></p>
 
                     <div class="botoes">
