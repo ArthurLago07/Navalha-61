@@ -88,8 +88,10 @@ atualizarResumo();
 const passos = form.querySelectorAll(".passo");
 const itensPassos = document.querySelectorAll(".comanda-passos li");
 const erro = document.querySelector("#erro-comanda");
+const carimbo = document.querySelector("#carimbo");
 const botaoVoltar = document.querySelector("#botao-voltar");
 const botaoContinuar = document.querySelector("#botao-continuar");
+const camposPorPasso = [["servico"], ["barbeiro"], ["dia", "hora"], ["nome"]];
 let passoAtual = 0;
 
 function mostrarPasso(numero) {
@@ -100,28 +102,57 @@ function mostrarPasso(numero) {
   passos[passoAtual].hidden = false;
   itensPassos[passoAtual].setAttribute("aria-current", "step");
 
+  const ultimoPasso = passoAtual === passos.length - 1;
   botaoVoltar.hidden = passoAtual === 0;
-  botaoContinuar.hidden = passoAtual === passos.length - 1;
+  botaoContinuar.textContent = ultimoPasso ? "Abrir WhatsApp" : "Continuar";
   erro.textContent = "";
+  carimbo.hidden = true;
   passos[passoAtual].querySelector("legend").focus();
+}
+
+function passoCompleto() {
+  const dados = new FormData(form);
+
+  return camposPorPasso[passoAtual].every((campo) => {
+    const valor = dados.get(campo);
+    return valor && valor.trim() !== "";
+  });
+}
+
+function abrirWhatsApp() {
+  const nome = new FormData(form).get("nome").trim();
+  const mensagem = [
+    "Fala, Navalha 61! Quero agendar:",
+    "",
+    `Nome: ${nome}`,
+    `Serviço: ${resumoServico.textContent} (${resumoTotal.textContent})`,
+    `Barbeiro: ${resumoBarbeiro.textContent}`,
+    `Dia e hora: ${resumoHorario.textContent}`,
+  ].join("\n");
+
+  window.open(`https://wa.me/?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener");
 }
 
 form.addEventListener("submit", (evento) => {
   evento.preventDefault();
-  const passo = passos[passoAtual];
 
-  if (!passo.querySelector("input:checked")) {
-    erro.textContent = passo.dataset.erro;
+  if (!passoCompleto()) {
+    erro.textContent = passos[passoAtual].dataset.erro;
     return;
   }
 
   if (passoAtual < passos.length - 1) {
     mostrarPasso(passoAtual + 1);
+    return;
   }
+
+  carimbo.hidden = false;
+  abrirWhatsApp();
 });
 
 botaoVoltar.addEventListener("click", () => mostrarPasso(passoAtual - 1));
 
-form.addEventListener("change", () => {
+form.addEventListener("input", () => {
   erro.textContent = "";
+  carimbo.hidden = true;
 });
