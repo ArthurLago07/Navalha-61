@@ -262,3 +262,62 @@ h3 {
     outline: 3px solid var(--amarelo);
     box-shadow: 0 0 0 6px var(--petroleo);
 }
+
+/* Passo do barbeiro */
+.comanda-conteudo {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.opcao-detalhe {
+    grid-column: 2 / -1;
+    font-size: 0.875rem;
+}
+
+/* Botões e erro da comanda */
+.passo legend:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+.botoes {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.botao {
+    flex: 1;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    background: var(--verde);
+    border: 2px solid var(--verde);
+    color: var(--papel);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-voltar {
+    background: transparent;
+    border-color: var(--petroleo);
+    color: var(--petroleo);
+}
+
+.botao:hover {
+    background: var(--petroleo);
+    border-color: var(--petroleo);
+    color: var(--papel);
+}
+
+.erro {
+    color: var(--carimbo);
+    font-weight: 600;
+}
+
+.erro:empty {
+    display: none;
+}
+
+.comanda-conteudo:has(.erro:not(:empty)) .opcao {
+    border-color: var(--carimbo);
+}

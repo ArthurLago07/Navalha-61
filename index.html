@@ -36,8 +36,8 @@
                 </ol>
     
                 <form class="comanda-conteudo" id="form-comanda" novalidate>
-                    <fieldset class="passo" data-passo="1">
-                        <legend>Qual vai ser o serviço?</legend>
+                    <fieldset class="passo" data-erro="Escolha um serviço para continuar.">
+                        <legend tabindex="-1">Qual vai ser o serviço?</legend>
 
                         <label class="opcao">
                             <input type="radio" name="servico" value="Corte" data-preco="45">
@@ -67,6 +67,42 @@
                             <span class="opcao-tempo">15 min</span>
                         </label>
                     </fieldset>
+
+                    <fieldset class="passo" data-erro="Escolha quem vai te atender para continuar." hidden>
+                        <legend tabindex="-1">Quem vai te atender?</legend>
+
+                        <label class="opcao">
+                            <input type="radio" name="barbeiro" value="Eduardo">
+                            <span class="opcao-nome">Eduardo</span>
+                            <span class="opcao-detalhe">Corte clássico na tesoura</span>
+                        </label>
+
+                        <label class="opcao">
+                            <input type="radio" name="barbeiro" value="Lucas">
+                            <span class="opcao-nome">Lucas</span>
+                            <span class="opcao-detalhe">Degradê na máquina</span>
+                        </label>
+
+                        <label class="opcao">
+                            <input type="radio" name="barbeiro" value="Samuel">
+                            <span class="opcao-nome">Samuel</span>
+                            <span class="opcao-detalhe">Barba na navalha</span>
+                        </label>
+
+                        <label class="opcao">
+                            <input type="radio" name="barbeiro" value="Quem estiver livre">
+                            <span class="opcao-nome">Tanto faz</span>
+                            <span class="opcao-detalhe">Quem estiver livre na hora</span>
+                        </label>
+                    </fieldset>
+
+                    <p class="erro" id="erro-comanda" role="alert"></p>
+
+                    <div class="botoes">
+                        <button class="botao botao-voltar" id="botao-voltar" type="button" hidden>Voltar</button>
+                        <button class="botao" id="botao-continuar" type="submit">Continuar</button>
+                    </div>
+
                     </form>
 
                 <dl class="comanda-resumo">
