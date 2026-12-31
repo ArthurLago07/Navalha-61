@@ -190,3 +190,75 @@ h3 {
     padding-top: 4rem;
   }
 }
+
+/* Opcões da comanda */
+.comanda-conteudo {
+    border-bottom: 2px solid var(--petroleo);
+}
+
+.passo {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+.passo legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.opcao {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 0.75rem;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--petroleo);
+    cursor: pointer;
+}
+
+.opcao + .opcao {
+    margin-top: 0.5rem;
+}
+
+.opcao input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--verde);
+}
+
+.opcao-nome,
+.opcao-preco {
+    font-weight: 600;
+}
+
+.opcao-tempo {
+    grid-column: 2;
+    font-size: 0.875rem;
+}
+
+.opcao:hover {
+    border-color: var(--verde);
+}
+
+.opcao:has(input:checked) {
+    border-color: var(--verde);
+    box-shadow: inset 0 0 0 2px var(--verde);
+}
+
+.opcao:has(input:checked) .opcao-nome {
+    color: var(--verde);
+}
+
+.opcao input:focus-visible {
+    outline: 0;
+    box-shadow: none;
+}
+
+.opcao:has(input:focus-visible) {
+    outline: 3px solid var(--amarelo);
+    box-shadow: 0 0 0 6px var(--petroleo);
+}

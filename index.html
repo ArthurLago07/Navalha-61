@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Caveat:wght@600&family=Oswald:wght@600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     
@@ -34,8 +35,40 @@
                     <li>Confirmação</li>
                 </ol>
     
-                <div class="comanda-conteudo"></div>
-    
+                <form class="comanda-conteudo" id="form-comanda" novalidate>
+                    <fieldset class="passo" data-passo="1">
+                        <legend>Qual vai ser o serviço?</legend>
+
+                        <label class="opcao">
+                            <input type="radio" name="servico" value="Corte" data-preco="45">
+                            <span class="opcao-nome">Corte</span>
+                            <span class="opcao-preco">R$ 45</span>
+                            <span class="opcao-tempo">40 min</span>
+                        </label>
+
+                        <label class="opcao">
+                            <input type="radio" name="servico" value="Barba" data-preco="35">
+                            <span class="opcao-nome">Barba</span>
+                            <span class="opcao-preco">R$ 35</span>
+                            <span class="opcao-tempo">30 min</span>
+                        </label>
+
+                        <label class="opcao">
+                            <input type="radio" name="servico" value="Corte + barba" data-preco="70">
+                            <span class="opcao-nome">Corte + barba</span>
+                            <span class="opcao-preco">R$ 70</span>
+                            <span class="opcao-tempo">1 h</span>
+                        </label>
+
+                        <label class="opcao">
+                            <input type="radio" name="servico" value="Pezinho" data-preco="20">
+                            <span class="opcao-nome">Pezinho</span>
+                            <span class="opcao-preco">R$ 20</span>
+                            <span class="opcao-tempo">15 min</span>
+                        </label>
+                    </fieldset>
+                    </form>
+
                 <dl class="comanda-resumo">
                     <div>
                         <dt>Serviço</dt>
