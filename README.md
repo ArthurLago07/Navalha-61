@@ -30,3 +30,7 @@ Baixe o projeto e abra o `index.html` no navegador.
 ## Sobre o projeto
 
 É um projeto conceito: a barbearia e os barbeiros são fictícios, e os horários ocupados são simulados.
+
+## Contato
+
+[LinkedIn](https://www.linkedin.com/in/arthur-lago-ximenes) · [E-mail](mailto:arthurlaagoo@gmail.com)
