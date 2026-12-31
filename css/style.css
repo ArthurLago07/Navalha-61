@@ -717,6 +717,17 @@ h3 {
   letter-spacing: 0.04em;
 }
 
+.rodape-link {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--amarelo);
+  font-weight: 700;
+}
+
+.rodape-link:hover {
+  color: var(--papel);
+}
+
 @media (min-width: 800px) {
   .local {
     grid-template-columns: 1fr 1fr;
